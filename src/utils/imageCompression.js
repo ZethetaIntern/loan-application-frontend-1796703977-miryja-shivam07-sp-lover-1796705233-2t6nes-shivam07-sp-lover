@@ -34,7 +34,7 @@ export async function compressImage(file) {
 
     while (blob && blob.size > 2 * 1024 * 1024 && quality > 0.3) {
       quality = Math.max(0.3, Number((quality - 0.1).toFixed(1)));
-      // eslint-disable-next-line no-await-in-loop
+       
       blob = await new Promise((res) => {
         canvas.toBlob(res, 'image/jpeg', quality);
       });

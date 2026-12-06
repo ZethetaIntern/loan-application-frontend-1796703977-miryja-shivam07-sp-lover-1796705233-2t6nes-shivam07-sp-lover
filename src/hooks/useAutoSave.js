@@ -60,7 +60,7 @@ export async function findSavedDraft() {
         const parsed = JSON.parse(raw);
         const age = Date.now() - new Date(parsed.timestamp).getTime();
         if (parsed.version === '1.0' && age < TTL_MS && parsed.data) {
-          // eslint-disable-next-line no-await-in-loop
+           
           const decrypted = await decryptData(parsed.data);
           return {
             loanType: parsed.loanType,
